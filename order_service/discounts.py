@@ -22,4 +22,4 @@ def volume_percent(quantity: int) -> int:
 def discount_amount(subtotal: Decimal, quantity: int, coupon: str | None) -> Decimal:
     """The better of the two discounts. They are never combined."""
     percent = max(coupon_percent(coupon), volume_percent(quantity))
-    return share_of(subtotal, percent)
+    return share_of(subtotal, Decimal(percent) / 100)
