@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from order_service.discounts import discount_amount
 from order_service.orders import Order
-from order_service.tax import tax_amount
+from order_service.tax import tax_amount, tax_percentage
 
 
 @dataclass(frozen=True)
@@ -39,7 +39,7 @@ def format_invoice(invoice: Invoice) -> str:
         "",
         f"Subtotal: {invoice.order.subtotal:.2f}",
         f"Discount: -{invoice.discount:.2f}",
-        f"Tax: {invoice.tax:.2f}",
+        f"Tax ({tax_percentage(invoice.order.country)}%): {invoice.tax:.2f}",
         f"Total: {invoice.total:.2f}",
     ]
     return "\n".join(rows)
