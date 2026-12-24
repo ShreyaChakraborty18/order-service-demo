@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 
-from order_service.discounts import coupon_rate
+from order_service.discounts import coupon_percent
 from order_service.stock import Stock
 
 
@@ -43,7 +43,7 @@ def place_order(
         raise ValueError("an order needs at least one line")
     if any(line.quantity < 1 for line in lines):
         raise ValueError("every quantity must be at least 1")
-    coupon_rate(coupon)  # Refuses a code that does not exist.
+    coupon_percent(coupon)  # Refuses a code that does not exist.
 
     wanted: Counter[str] = Counter()
     for line in lines:
